@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body>
-        <header className="mb-8 mt-4 text-xl">📺 My TV Explorer</header>
+        <header className="mb-8 mt-4 text-xl"><a href="/">📺 My TV Explorer</a></header>
         {children}
       </body>
     </html>
