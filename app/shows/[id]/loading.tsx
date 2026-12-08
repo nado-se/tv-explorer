@@ -1,3 +1,3 @@
 export default function Loading() {
-  return <p>Loading show…</p>;
+  return <p>Show laden…</p>;
 }
