@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 type Show = {
   id: number;
   name: string;
@@ -19,23 +21,24 @@ export default async function ShowDetail({
   const res = await fetch(`https://api.tvmaze.com/shows/${id}`);
 
   if (res.status === 404) {
-    return <div className="flex flex-col items-center justify-center mt-32">
-        <div className="text-4xl">😢</div> 
-        <p className="text-2xl">Die Show konnte nicht gefunden werden.</p>
-        <a href="/shows" className="mt-4 rounded bg-black text-white px-4 py-2 hover:bg-gray-800">
-          Zurück zu den Shows
-        </a>
-        </div>
+    notFound();
   }
 
   const show: Show = await res.json();
 
   return (
-    <article>
-      <h1>{show.name} (#{show.id})</h1>
-      {show.image && <img src={show.image.medium} alt={show.name} />}
-      <p>Genres: {show.genres.join(", ") || "—"}</p>
-      <p>Premiered: {show.premiered ?? "—"} · Rating: {show.rating.average ?? "—"}</p>
+    <article className="mx-auto flex w-full max-w-sm flex-col">
+      <h1 className="text-2xl font-bold mx-auto">{show.name} (#{show.id})</h1>
+      {show.image && (
+        <img
+          className="h-48 w-auto max-w-full self-center rounded-2xl object-contain"
+          src={show.image.medium}
+          alt={show.name}
+        />
+      )}
+      <p className="mt-4 mx-auto">Genres: <span className="rounded-2xl p-2 bg-gray-600 text-white">{show.genres.join(", ") || "—"}</span></p>
+      <p className="mt-4 mx-auto">Premiered: {show.premiered ?? "—"} · Rating: {show.rating.average ?? "—"}</p>
     </article>
   );
+
 }
