@@ -1,9 +1,17 @@
 import Link from "next/link";
 import LikeButton from "./LikeButton";
+import { revalidatePath } from "next/cache";
+import { watchlist } from "./watchlist-store";
 
 type Show = { id: number; name: string; image: { medium: string } | null };
 
 export const instant = false;
+
+async function addToWatchlist(name: string) {
+  "use server";
+  watchlist.push(name);
+  revalidatePath("/shows"); // Seite nach der Änderung neu laden lassen
+}
 
 export default async function ShowsPage() {
   const res = await fetch("https://api.tvmaze.com/shows?page=0");
@@ -14,11 +22,10 @@ export default async function ShowsPage() {
       <LikeButton />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {shows.map((show) => (
-          <Link
-            key={show.id}
-            href={`/shows/${show.id}`}
-            className="card flex items-center gap-3 bg-white p-4 shadow hover:shadow-lg dark:bg-zinc-800"
-          >
+          <div key={show.id} className="card relative flex items-center gap-3 bg-white p-4 shadow hover:shadow-lg dark:bg-zinc-800">
+            <Link href={`/shows/${show.id}`} className="absolute inset-0 z-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" >
+              <span className="sr-only">Show {show.name} öffnen</span>
+            </Link>
             {show.image && (
               <img
                 src={show.image.medium}
@@ -27,9 +34,15 @@ export default async function ShowsPage() {
               />
             )}
             <span>{show.name}</span>
-          </Link>
+            <form action={addToWatchlist.bind(null, show.name)} className="relative z-10 ml-auto">
+              <button type="submit" className="rounded-2xl bg-black px-2 py-1 text-white hover:bg-gray-600">
+                + Watchlist
+              </button>
+            </form>
+          </div>
         ))}
       </div>
+      <p className="mt-4">Watchlist: {watchlist.join(", ") || "empty"}</p>
     </div>
   );
 }
