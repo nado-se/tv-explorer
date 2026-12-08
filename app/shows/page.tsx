@@ -19,9 +19,8 @@ export default async function ShowsPage() {
 
   return (
     <div>
-      <LikeButton />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {shows.map((show) => (
+        {shows.map((show, index) => (
           <div key={show.id} className="card relative flex items-center gap-3 bg-white p-4 shadow hover:shadow-lg dark:bg-zinc-800">
             <Link href={`/shows/${show.id}`} className="absolute inset-0 z-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" >
               <span className="sr-only">Show {show.name} öffnen</span>
@@ -34,15 +33,19 @@ export default async function ShowsPage() {
               />
             )}
             <span>{show.name}</span>
+            {index === 0 && (
+              <div className="relative z-10">
+                <LikeButton />
+              </div>
+            )}
             <form action={addToWatchlist.bind(null, show.name)} className="relative z-10 ml-auto">
-              <button type="submit" className="rounded-2xl bg-black px-2 py-1 text-white hover:bg-gray-600">
+              <button type="submit" className="text-sm text-nowrap rounded-2xl bg-black px-2 py-1 text-white hover:bg-gray-600">
                 + Watchlist
               </button>
             </form>
           </div>
         ))}
       </div>
-      <p className="mt-4">Watchlist: {watchlist.join(", ") || "empty"}</p>
     </div>
   );
 }
