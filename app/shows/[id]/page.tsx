@@ -27,11 +27,17 @@ export default async function ShowDetail({
   const show: Show = await res.json();
 
   return (
-    <article>
-      <h1>{show.name} (#{show.id})</h1>
-      {show.image && <img src={show.image.medium} alt={show.name} />}
-      <p>Genres: {show.genres.join(", ") || "—"}</p>
-      <p>Premiered: {show.premiered ?? "—"} · Rating: {show.rating.average ?? "—"}</p>
+    <article className="mx-auto flex w-full max-w-sm flex-col">
+      <h1 className="text-2xl font-bold mx-auto">{show.name} (#{show.id})</h1>
+      {show.image && (
+        <img
+          className="h-48 w-auto max-w-full self-center rounded-2xl object-contain"
+          src={show.image.medium}
+          alt={show.name}
+        />
+      )}
+      <p className="mt-4 mx-auto">Genres: <span className="rounded-2xl p-2 bg-gray-600 text-white">{show.genres.join(", ") || "—"}</span></p>
+      <p className="mt-4 mx-auto">Premiered: {show.premiered ?? "—"} · Rating: {show.rating.average ?? "—"}</p>
     </article>
   );
 

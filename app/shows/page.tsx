@@ -16,7 +16,6 @@ async function addToWatchlist(name: string) {
 export default async function ShowsPage() {
   const res = await fetch("https://api.tvmaze.com/shows?page=0");
   const shows: Show[] = await res.json(); // dieser Endpoint liefert ein Array direkt
-
   return (
     <div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
