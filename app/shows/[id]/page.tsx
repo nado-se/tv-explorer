@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+
 type Show = {
   id: number;
   name: string;
@@ -19,13 +21,7 @@ export default async function ShowDetail({
   const res = await fetch(`https://api.tvmaze.com/shows/${id}`);
 
   if (res.status === 404) {
-    return <div className="flex flex-col items-center justify-center mt-32">
-        <div className="text-4xl">😢</div> 
-        <p className="text-2xl">Die Show konnte nicht gefunden werden.</p>
-        <a href="/shows" className="mt-4 rounded bg-black text-white px-4 py-2 hover:bg-gray-800">
-          Zurück zu den Shows
-        </a>
-        </div>
+    notFound();
   }
 
   const show: Show = await res.json();
@@ -38,4 +34,5 @@ export default async function ShowDetail({
       <p>Premiered: {show.premiered ?? "—"} · Rating: {show.rating.average ?? "—"}</p>
     </article>
   );
+
 }
