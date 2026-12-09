@@ -8,7 +8,7 @@ export default function Search() {
   return (
     <input
       defaultValue={q}
-      onChange={(e) => router.push(`/shows?q=${e.target.value}`)}
+      onChange={(e) => router.replace(`/shows?q=${e.target.value}`)}
       placeholder="Search…"
       className="mb-4 w-full rounded-2xl border border-gray-300 bg-white px-4 py-2 shadow-sm focus:ring focus:ring-opacity-50 dark:border-zinc-700 dark:bg-zinc-800 dark:text-white"
     />
