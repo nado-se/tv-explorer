@@ -1,5 +1,6 @@
 import Link from "next/link";
-import NavLink from "../NavLink";
+import NavLink from "../components/NavLink";
+import RandomButton from "../components/RandomButton";
 
 export default function ShowsLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -11,6 +12,7 @@ export default function ShowsLayout({ children }: { children: React.ReactNode })
         <NavLink href="/shows/watchlist">
           Watchlist
         </NavLink>
+        <RandomButton />
       </nav>
       {children}
     </section>
