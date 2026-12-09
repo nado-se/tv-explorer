@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import ClientRouteId from "./DetailId";
 
 type Show = {
   id: number;
@@ -18,7 +19,7 @@ export default async function ShowDetail({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params; // im App Router ist params ein Promise -> await
-  const res = await fetch(`https://api.tvmaze.com/shows/${id}`);
+  const res = await fetch(`https://api.tvmaze.com/shows/${id}`); // get id from link
 
   if (res.status === 404) {
     notFound();
@@ -29,6 +30,8 @@ export default async function ShowDetail({
   return (
     <article className="mx-auto flex w-full max-w-sm flex-col">
       <h1 className="text-2xl font-bold mx-auto">{show.name} (#{show.id})</h1>
+      <p className="mt-4 mx-auto">Server params ID: {id}</p>
+      <ClientRouteId />
       {show.image && (
         <img
           className="h-48 w-auto max-w-full self-center rounded-2xl object-contain"

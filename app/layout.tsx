@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
+import NavLink from "./components/NavLink";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,6 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <header className="mb-4 mt-4 text-xl"><a href="/">📺 My TV Explorer</a></header>
         <section className="container mx-auto px-4 py-8">
+          <nav className="mb-4">
+            <NavLink href="/shows">Shows</NavLink>
+          </nav>
           {children}
         </section>
       </body>

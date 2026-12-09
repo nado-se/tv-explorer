@@ -1,7 +1,8 @@
 import Link from "next/link";
-import LikeButton from "./LikeButton";
+import LikeButton from "./components/LikeButton";
 import { revalidatePath } from "next/cache";
 import { watchlist } from "./watchlist-store";
+import Search from "./components/Search";
 
 type Show = { id: number; name: string; image: { medium: string } | null };
 
@@ -13,11 +14,21 @@ async function addToWatchlist(name: string) {
   revalidatePath("/shows"); // Seite nach der Änderung neu laden lassen
 }
 
-export default async function ShowsPage() {
-  const res = await fetch("https://api.tvmaze.com/shows?page=0");
-  const shows: Show[] = await res.json(); // dieser Endpoint liefert ein Array direkt
+export default async function ShowsPage({ searchParams,}: { searchParams: Promise<{ q?: string }>;}) {
+  
+  const { q } = await searchParams; // ?q=breaking
+  let shows: Show[];
+  if (q) {
+    const res = await fetch(`https://api.tvmaze.com/search/shows?q=${q}`);
+    const data: { show: Show }[] = await res.json(); // [{ score, show }, ...]
+    shows = data.map((d) => d.show);
+  } else {
+    const res = await fetch("https://api.tvmaze.com/shows?page=0");
+    shows = ((await res.json()) as Show[]).slice(0, 24);
+  }
   return (
     <div>
+      <Search />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {shows.map((show, index) => (
           <div key={show.id} className="card relative flex items-center gap-3 bg-white p-4 shadow hover:shadow-lg dark:bg-zinc-800">
