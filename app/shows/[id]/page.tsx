@@ -21,8 +21,12 @@ export default async function ShowDetail({
   const { id } = await params; // im App Router ist params ein Promise -> await
   const res = await fetch(`https://api.tvmaze.com/shows/${id}`); // get id from link
 
-  if (res.status === 404) {
+  /*if (res.status === 404) {
     notFound();
+  }*/
+
+  if (!res.ok) {
+    throw new Error(`Api call failed with status ${res.status}`);
   }
 
   const show: Show = await res.json();
