@@ -15,7 +15,8 @@ async function addToWatchlist(name: string) {
 }
 
 export default async function ShowsPage({ searchParams,}: { searchParams: Promise<{ q?: string }>;}) {
-  
+  await new Promise<void>((resolve) => setTimeout(resolve, 2000)); // warte 2 Sekunden
+
   const { q } = await searchParams; // ?q=breaking
   let shows: Show[];
   if (q) {

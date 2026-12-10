@@ -25,6 +25,10 @@ export default async function ShowDetail({
     notFound();
   }
 
+  if (!res.ok) {
+    throw new Error(`Api call failed with status ${res.status}`);
+  }
+
   const show: Show = await res.json();
 
   return (

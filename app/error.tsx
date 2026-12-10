@@ -25,7 +25,7 @@ export default function ErrorBoundary({
     <div className='flex flex-col items-center justify-center gap-4'>
       <h2 className='text-xl font-semibold'>Es ist ein Fehler aufgetreten.</h2>
       <p className='text-sm text-gray-500 dark:text-gray-400'>
-        {digest ? `Error ID: ${digest}` : 'An unexpected error occurred'}
+        {digest ? `Fehlercode: ${digest}` : 'An unexpected error occurred'}
       </p>
       <button
         type='button'
