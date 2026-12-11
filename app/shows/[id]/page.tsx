@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import ClientRouteId from "../components/DetailId";
 import CardContent from "../components/CardContent";
 
 type Show = {

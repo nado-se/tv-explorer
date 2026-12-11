@@ -6,9 +6,9 @@ import ClientRouteId from "./DetailId";
 type Show = {
   id: number;
   name: string;
-  genres: string[];
+  genres?: string[];
   premiered: string | null;
-  rating: { average: number | null };
+  rating?: { average?: number | null };
   image: { medium: string } | null;
 };
 
@@ -24,7 +24,7 @@ export default function CardContent({ show, id }: { show: Show; id: number }) {
             alt={show.name}
           />
         )}
-        <p className="mt-4 mx-auto">Genres: <span className="rounded-2xl p-2 bg-gray-600 text-white">{show.genres.join(", ") || "—"}</span></p>
-        <p className="mt-4 mx-auto">Premiered: {show.premiered ?? "—"} · Rating: {show.rating.average ?? "—"}</p>
+        <p className="mt-4 mx-auto">Genres: <span className="rounded-2xl p-2 bg-gray-600 text-white">{show.genres?.join(", ") || "—"}</span></p>
+        <p className="mt-4 mx-auto">Premiered: {show.premiered ?? "—"} · Rating: {show.rating?.average ?? "—"}</p>
       </article>
 }
