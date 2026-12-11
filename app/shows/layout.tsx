@@ -2,7 +2,7 @@ import Link from "next/link";
 import NavLink from "../components/NavLink";
 import RandomButton from "../components/RandomButton";
 
-export default function ShowsLayout({ children }: { children: React.ReactNode }) {
+export default function ShowsLayout({ children, modal }: { children: React.ReactNode, modal: React.ReactNode }) {
   return (
     <section>
       <nav className="mb-4 flex gap-4 bg-gray-800 w-100% p-4 text-white">
@@ -15,6 +15,7 @@ export default function ShowsLayout({ children }: { children: React.ReactNode })
         <RandomButton />
       </nav>
       {children}
+      {modal}
     </section>
   );
 }
