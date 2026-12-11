@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import ClientRouteId from "./DetailId";
+import ClientRouteId from "../components/DetailId";
+import CardContent from "../components/CardContent";
 
 type Show = {
   id: number;
@@ -32,20 +33,7 @@ export default async function ShowDetail({
   const show: Show = await res.json();
 
   return (
-    <article className="mx-auto flex w-full max-w-sm flex-col">
-      <h1 className="text-2xl font-bold mx-auto">{show.name} (#{show.id})</h1>
-      <p className="mt-4 mx-auto">Server params ID: {id}</p>
-      <ClientRouteId />
-      {show.image && (
-        <img
-          className="h-48 w-auto max-w-full self-center rounded-2xl object-contain"
-          src={show.image.medium}
-          alt={show.name}
-        />
-      )}
-      <p className="mt-4 mx-auto">Genres: <span className="rounded-2xl p-2 bg-gray-600 text-white">{show.genres.join(", ") || "—"}</span></p>
-      <p className="mt-4 mx-auto">Premiered: {show.premiered ?? "—"} · Rating: {show.rating.average ?? "—"}</p>
-    </article>
+      <CardContent show={show} id={parseInt(id)} />
   );
 
 }
