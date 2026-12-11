@@ -2,6 +2,9 @@ import Link from "next/link";
 import NavLink from "../components/NavLink";
 import RandomButton from "../components/RandomButton";
 
+export const instant = false;
+
+
 export default function ShowsLayout({ children, modal }: { children: React.ReactNode, modal: React.ReactNode }) {
   return (
     <section>
