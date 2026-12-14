@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { neon } from "@neondatabase/serverless";
 
 async function getWatchlist() {
@@ -6,8 +7,7 @@ async function getWatchlist() {
   return rows.map((r) => r.name);
 }
 
-
-export default async function WatchlistPage() {
+async function Watchlist() {
   const watchlist = await getWatchlist();
 
   return (
@@ -24,5 +24,21 @@ export default async function WatchlistPage() {
         </li>
       )}
     </ul>
+  );
+}
+
+export default function WatchlistPage() {
+  return (
+    <Suspense
+      fallback={
+        <ul className="flex flex-col flex-wrap gap-2" aria-busy="true">
+          <li className="rounded-full w-sm border border-gray-300 px-4 py-2 dark:border-gray-600">
+            Loading watchlist...
+          </li>
+        </ul>
+      }
+    >
+      <Watchlist />
+    </Suspense>
   );
 }
