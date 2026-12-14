@@ -8,7 +8,7 @@ export async function getWatchlist() {
 }
 
 export async function addToWatchlist(name: string) {
-  await sql`INSERT INTO watchlist (name) VALUES (${name})`;
+  await sql`INSERT INTO watchlist (name) VALUES (${name}) ON CONFLICT DO NOTHING`;
 }
 
 export async function deleteFromWatchlist(name: string) {
