@@ -1,5 +1,3 @@
-"use cache";
-
 import Modal from "@/app/shows/Modal";
 import CardContent from "../../components/CardContent";
 
