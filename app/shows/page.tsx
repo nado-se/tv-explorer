@@ -8,9 +8,9 @@ type Show = { id: number; name: string; image: { medium: string } | null };
 
 export const instant = false;
 
-async function addToWatchlist(name: string) {
+async function addToWatchlist(name: string, id: number) {
   "use server";
-  await saveWatchlistItem(name);
+  await saveWatchlistItem(name, id);
   revalidatePath("/shows"); // Seite nach der Änderung neu laden lassen
 }
 
@@ -49,7 +49,7 @@ export default async function ShowsPage({ searchParams,}: { searchParams: Promis
                 <LikeButton />
               </div>
             )}
-            <form action={addToWatchlist.bind(null, show.name)} className="relative z-10 ml-auto">
+            <form action={addToWatchlist.bind(null, show.name, show.id)} className="relative z-10 ml-auto">
               <button type="submit" className="text-sm text-nowrap rounded-2xl bg-black px-2 py-1 text-white hover:bg-gray-600">
                 + Watchlist
               </button>
