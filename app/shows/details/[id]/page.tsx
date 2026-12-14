@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import CardContent from "../components/CardContent";
+import CardContent from "../../components/CardContent";
 
 type Show = {
   id: number;

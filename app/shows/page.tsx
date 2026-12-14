@@ -33,7 +33,7 @@ export default async function ShowsPage({ searchParams,}: { searchParams: Promis
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
         {shows.map((show, index) => (
           <div key={show.id} className="card relative flex items-center gap-3 bg-white p-4 shadow hover:shadow-lg dark:bg-zinc-800">
-            <Link href={`/shows/${show.id}`} className="absolute inset-0 z-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" >
+            <Link href={`/shows/details/${show.id}`} className="absolute inset-0 z-0 rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500" >
               <span className="sr-only">Show {show.name} öffnen</span>
             </Link>
             {show.image && (

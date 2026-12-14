@@ -1,5 +1,5 @@
 import Modal from "@/app/shows/Modal";
-import CardContent from "../../components/CardContent";
+import CardContent from "../../../components/CardContent";
 
 export default async function ShowModal({
   params,
