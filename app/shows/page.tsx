@@ -1,7 +1,6 @@
 import Link from "next/link";
 import LikeButton from "./components/LikeButton";
 import { revalidatePath } from "next/cache";
-import { watchlist } from "./watchlist-store";
 import Search from "./components/Search";
 import { neon } from "@neondatabase/serverless";
 
