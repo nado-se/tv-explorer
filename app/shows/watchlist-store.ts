@@ -1,2 +1,12 @@
-// Demo-Speicher im RAM — später kommt die echte DB dazu.
-export const watchlist: string[] = [];
+import { neon } from "@neondatabase/serverless";
+
+const sql = neon(process.env.DATABASE_URL!);
+
+export async function getWatchlist() {
+  const rows = await sql`SELECT name FROM watchlist ORDER BY id`;
+  return rows.map((row) => row.name);
+}
+
+export async function addToWatchlist(name: string) {
+  await sql`INSERT INTO watchlist (name) VALUES (${name})`;
+}

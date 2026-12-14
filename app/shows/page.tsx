@@ -1,8 +1,8 @@
 import Link from "next/link";
 import LikeButton from "./components/LikeButton";
 import { revalidatePath } from "next/cache";
+import { addToWatchlist as saveWatchlistItem } from "./watchlist-store";
 import Search from "./components/Search";
-import { neon } from "@neondatabase/serverless";
 
 type Show = { id: number; name: string; image: { medium: string } | null };
 
@@ -10,8 +10,7 @@ export const instant = false;
 
 async function addToWatchlist(name: string) {
   "use server";
-  const sql = neon(process.env.DATABASE_URL!);
-  await sql`INSERT INTO watchlist (name) VALUES (${name})`;
+  await saveWatchlistItem(name);
   revalidatePath("/shows"); // Seite nach der Änderung neu laden lassen
 }
 

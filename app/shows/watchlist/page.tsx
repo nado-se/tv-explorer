@@ -1,11 +1,5 @@
 import { Suspense } from "react";
-import { neon } from "@neondatabase/serverless";
-
-async function getWatchlist() {
-  const sql = neon(process.env.DATABASE_URL!);
-  const rows = await sql`SELECT name FROM watchlist ORDER BY id`;
-  return rows.map((r) => r.name);
-}
+import { getWatchlist } from "../watchlist-store";
 
 async function Watchlist() {
   const watchlist = await getWatchlist();
