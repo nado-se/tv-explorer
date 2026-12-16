@@ -3,14 +3,19 @@ import LikeButton from "./components/LikeButton";
 import { revalidatePath } from "next/cache";
 import { addToWatchlist as saveWatchlistItem } from "./watchlist-store";
 import Search from "./components/Search";
+import { auth } from "../lib/auth/server";
+import { redirect } from "next/navigation";
 
 type Show = { id: number; name: string; image: { medium: string } | null };
 
 export const instant = false;
 
-async function addToWatchlist(name: string, id: number) {
+async function addToWatchlist(name: string, show_id: number) {
   "use server";
-  await saveWatchlistItem(name, id);
+  const { data: session } = await auth.getSession();
+  if (!session) redirect("/auth/login"); 
+  const userId = session.user.id;
+  await saveWatchlistItem(name, show_id, userId);
   revalidatePath("/shows"); // Seite nach der Änderung neu laden lassen
 }
 
