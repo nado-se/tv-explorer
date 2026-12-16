@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { revalidatePath } from "next/cache";
 import { deleteFromWatchlist as removeWatchlistItem, getWatchlist } from "../watchlist-store";
+import { auth } from "../../lib/auth/server";
+import { redirect } from "next/navigation";
 
 type WatchlistShow = {
   id: number;
@@ -45,7 +47,10 @@ async function deleteWatchlistAction(id: number) {
 }
 
 async function Watchlist() {
-  const watchlist = await getWatchlist();
+  const { data: session } = await auth.getSession();
+  if (!session) redirect("/auth/login");
+  const userId = session.user.id;
+  const watchlist = await getWatchlist(userId);
   const shows = await Promise.all(
     watchlist.map(async (show): Promise<WatchlistShow> => {
       const [showRes, episodesRes] = await Promise.all([
