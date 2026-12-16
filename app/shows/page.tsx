@@ -13,7 +13,7 @@ export const instant = false;
 async function addToWatchlist(name: string, show_id: number) {
   "use server";
   const { data: session } = await auth.getSession();
-  if (!session) redirect("/auth/login");
+  if (!session) redirect("/auth/login"); 
   const userId = session.user.id;
   await saveWatchlistItem(name, show_id, userId);
   revalidatePath("/shows"); // Seite nach der Änderung neu laden lassen
