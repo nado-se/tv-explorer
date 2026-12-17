@@ -1,4 +1,4 @@
-import AuthForm from "../AuthForm";
+import RegisterForm from "../RegisterForm";
 
 export default function RegisterPage() {
   return (
@@ -15,7 +15,7 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <AuthForm mode="register" />
+        <RegisterForm />
       </div>
     </section>
   );

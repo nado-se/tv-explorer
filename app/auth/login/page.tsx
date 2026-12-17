@@ -1,6 +1,12 @@
 import AuthForm from "../AuthForm";
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string }>;
+}) {
+  const { error } = await searchParams;
+
   return (
     <section className="mx-auto max-w-md">
       <div className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8">
@@ -14,7 +20,13 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <AuthForm mode="login" />
+        <AuthForm
+          error={
+            error === "login"
+              ? "Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut."
+              : undefined
+          }
+        />
       </div>
     </section>
   );
