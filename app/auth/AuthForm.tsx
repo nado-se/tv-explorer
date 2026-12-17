@@ -20,6 +20,7 @@ export default function AuthForm({ error }: AuthFormProps) {
     ) {
       redirect("/auth/login?error=login");
     }
+    
 
     let failed = false;
     try {
